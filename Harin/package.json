@@ -1,0 +1,32 @@
+{
+  "name": "zk-credential-verification",
+  "version": "1.0.0",
+  "description": "Zero-Knowledge Proof based Academic Credential Verification System",
+  "main": "index.js",
+  "scripts": {
+    "compile:circuits": "cd circuits && circom credential.circom --r1cs --wasm --sym",
+    "setup:ptau": "cd circuits && snarkjs powersoftau new bn128 12 pot12_0000.ptau -v",
+    "compile:contracts": "cd contracts && npx hardhat compile",
+    "test:contracts": "cd contracts && npx hardhat test",
+    "deploy:local": "cd contracts && npx hardhat run scripts/deploy.js --network localhost",
+    "deploy:polygon": "cd contracts && npx hardhat run scripts/deploy.js --network polygon",
+    "backend": "cd backend && npm run dev",
+    "frontend:issuer": "cd frontend/issuer-portal && npm run dev",
+    "frontend:student": "cd frontend/student-wallet && npm run dev",
+    "frontend:verifier": "cd frontend/verifier-portal && npm run dev",
+    "dev": "concurrently \"npm run backend\" \"npm run frontend:student\"",
+    "install:all": "npm install && cd backend && npm install && cd ../frontend/student-wallet && npm install && cd ../issuer-portal && npm install && cd ../verifier-portal && npm install && cd ../../contracts && npm install"
+  },
+  "keywords": [
+    "blockchain",
+    "zero-knowledge-proofs",
+    "credentials",
+    "verification",
+    "privacy"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
